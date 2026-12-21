@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anchor-rank"
+version = "0.3.0"
+description = "Domain-agnostic anchor-based ranking for LLM judges: reasoned coarse-to-fine placement, repaired binary search, bidirectional swap debiasing and anchor self-calibration."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "anchor-rank contributors" }]
+keywords = [
+    "llm",
+    "evaluation",
+    "llm-as-a-judge",
+    "ranking",
+    "anchor",
+    "pairwise-comparison",
+    "calibration",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.0"]
+
+[project.scripts]
+anchor-rank = "anchor_rank.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Lucky-Dice/anchor-rank"
+Repository = "https://github.com/Lucky-Dice/anchor-rank"
+Issues = "https://github.com/Lucky-Dice/anchor-rank/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
